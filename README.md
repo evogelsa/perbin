@@ -43,7 +43,7 @@ Positional Arguments:
 Options:
   --buffer-size     maximum amount of pastes to store before rotating (default:
                     1000)
-  --max-paste-size  maximum paste size in bytes (default. 32kB)
+  --max-paste-size  maximum paste size in bytes (default. 32 KiB)
   --help            display usage information
 ```
 

@@ -39,9 +39,21 @@ pub struct BinArgs {
     /// maximum amount of pastes to store before rotating (default: 1000)
     #[argh(option, default = "1000")]
     buffer_size: usize,
-    /// maximum paste size in bytes (default. 32kB)
-    #[argh(option, default = "32 * 1024")]
+    /// maximum paste size in bytes (default: 32 KiB; can also be set with MAX_PASTE_SIZE)
+    #[argh(option, default = "max_paste_size_default()")]
     max_paste_size: usize,
+}
+
+fn max_paste_size_default() -> usize {
+    match std::env::var("MAX_PASTE_SIZE") {
+        Ok(value) => value.parse().unwrap_or_else(|_| {
+            panic!("MAX_PASTE_SIZE must be a non-negative integer number of bytes, got {value:?}")
+        }),
+        Err(std::env::VarError::NotPresent) => 32 * 1024,
+        Err(std::env::VarError::NotUnicode(_)) => {
+            panic!("MAX_PASTE_SIZE must be valid UTF-8")
+        }
+    }
 }
 
 #[actix_web::main]

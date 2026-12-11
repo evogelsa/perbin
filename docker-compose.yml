@@ -4,5 +4,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+    environment:
+      MAX_PASTE_SIZE: ${MAX_PASTE_SIZE:-131072}
     ports:
       - "8000:8000"
